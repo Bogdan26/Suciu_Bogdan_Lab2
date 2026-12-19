@@ -12,7 +12,7 @@ namespace Suciu_Bogdan_Lab2.Models
 
         [Display(Name = "AuthorName")]
         public string FullName {
-            get { return LastName + " " + FirstName; }
+            get { return FirstName + " " + LastName; }
         }
 
 
