@@ -1,4 +1,4 @@
-@page
+@page "{id:int?}"
 @model Suciu_Bogdan_Lab2.Pages.CategoryPages.IndexModel
 
 @{
@@ -20,13 +20,15 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var item in Model.Category)
+        @foreach (var item in Model.CategoryData.Categories)
         {
-            <tr>
+            string selectedRow = item.ID == Model.CategoryID ? "table-success" : "";
+            <tr class="@selectedRow">
                 <td>
                     @Html.DisplayFor(model => item.CategoryName)
                 </td>
                 <td>
+                    <a asp-page="./Index" asp-route-id="@item.ID">Select</a> |
                     <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
                     <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
                     <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
@@ -35,3 +37,25 @@
         }
     </tbody>
 </table>
+
+@if (Model.CategoryID != 0)
+{
+    <h3>Books in Selected Category</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model.CategoryData.Books)
+            {
+                <tr>
+                    <td>@b.Title</td>
+                    <td>@b.Author?.FullName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
