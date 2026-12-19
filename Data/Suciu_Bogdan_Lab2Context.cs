@@ -6,4 +6,6 @@ public class Suciu_Bogdan_Lab2Context(DbContextOptions<Suciu_Bogdan_Lab2Context>
     public DbSet<Suciu_Bogdan_Lab2.Models.Publisher> Publisher { get; set; } = default!;
 
     public DbSet<Suciu_Bogdan_Lab2.Models.Author> Author { get; set; } = default!;
+
+    public DbSet<Suciu_Bogdan_Lab2.Models.Category> Category { get; set; } = default!;
 }
